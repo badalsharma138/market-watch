@@ -1,0 +1,99 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* One consistent, visible keyboard focus ring. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------ app shell ------------------------------ */
+
+/* The page is exactly one viewport tall. The card may grow up to that
+   height; beyond it the table scrolls inside the card, which keeps the
+   header and the stock selector on screen. */
+.mw-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: 100dvh;
+  padding: var(--page-padding);
+}
+
+.mw-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--card-max-width);
+  max-height: 100%;
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.mw-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  flex: none;
+  padding: 18px var(--gutter);
+}
+
+.mw-toolbar__label {
+  flex: none;
+  color: var(--color-text-strong);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+@media (max-width: 640px) {
+  .mw-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px var(--gutter);
+  }
+}

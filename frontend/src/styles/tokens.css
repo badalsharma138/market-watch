@@ -1,0 +1,91 @@
+/*
+ * Design tokens: every colour, size and radius used by the UI, sampled from
+ * the reference design. Components refer to these variables only, so a
+ * design change is made here once instead of hunting through stylesheets.
+ */
+:root {
+  /* Surfaces */
+  --color-page: #f5f6fd;
+  --color-card: #ffffff;
+  --color-header: #1c2440;
+  --color-thead: #f1f2f9;
+  --color-chip: #eef0f7;
+  --color-hover: #f5f6fb;
+
+  /* Text */
+  --color-text-strong: #0b0f2b;
+  --color-text: #1b1f36;
+  --color-text-muted: #6b7088;
+  --color-thead-text: #3a405a;
+  --color-on-header: #ffffff;
+  --color-on-header-muted: #d5dcf2;
+
+  /* Lines */
+  --color-grid: #ebecf3;
+  --color-border: #dfe1ec;
+  --color-border-strong: #c3c7d9;
+
+  /* Accents */
+  --color-brand: #5b65ff;
+  --color-up: #1f9d6c;
+  --color-down: #e4474e;
+  --color-up-flash: #dcf5e9;
+  --color-down-flash: #fde6e7;
+  --color-live: #06b977;
+  --color-connecting: #f5a524;
+  --color-offline: #f0555d;
+  --color-icon-muted: #a9abb9;
+  --color-scroll-thumb: #a8a9bb;
+  --color-scroll-track: #ededf7;
+
+  /* Type */
+  --font-sans:
+    'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  --text-xs: 12px; /* table header, header status */
+  --text-sm: 12.5px; /* chips */
+  --text-md: 13px; /* table values */
+  --text-lg: 14px; /* LTP, labels */
+  --text-symbol: 13.5px; /* ticker: sized so ten letters fit its column */
+  --text-title: 22px;
+
+  /* Shape and depth */
+  --radius-card: 12px;
+  --radius-control: 9px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(22 28 60 / 6%), 0 6px 20px rgb(22 28 60 / 7%);
+  --shadow-popover: 0 4px 10px rgb(22 28 60 / 8%), 0 16px 36px rgb(22 28 60 / 14%);
+
+  /* Layout */
+  --card-max-width: 1004px;
+  --page-padding: 10px;
+  --header-height: 58px;
+  --gutter: 19px;
+  --table-gutter: var(--gutter); /* left padding of the table's first column */
+  --cell-padding-x: 10px;
+  --row-height: 40px;
+  --thead-height: 46px;
+}
+
+/* Phones: the three pinned columns must not crowd out the scrolling ones,
+   so cells get tighter padding and smaller type here, and the columns get
+   their `compactWidth` (see COLUMNS in MarketTable/columns.tsx). Together
+   the pinned columns take about 60% of a 390px screen. */
+@media (max-width: 640px) {
+  :root {
+    --page-padding: 0px;
+    --radius-card: 0px;
+    --header-height: 54px;
+    --gutter: 14px;
+    --table-gutter: 8px;
+    --cell-padding-x: 6px;
+    --row-height: 42px;
+    --thead-height: 38px;
+    --text-xs: 11px;
+    --text-sm: 12.5px;
+    --text-md: 12px;
+    --text-lg: 12px;
+    --text-symbol: 10.5px;
+    --text-title: 18px;
+  }
+}
