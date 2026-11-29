@@ -1,0 +1,15 @@
+.mw-notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  flex: none;
+  padding: 9px var(--gutter);
+  border-top: 1px solid #f3dfb4;
+  background: #fff7e4;
+  color: #6b4a06;
+  font-size: var(--text-sm);
+}
+
+.mw-notice strong {
+  font-weight: 600;
+}
