@@ -23,6 +23,6 @@ services:
       - key: NODE_VERSION
         value: 22.22.0
       - key: VITE_API_URL
-        value: https://market-watch-api-badalsharma138.onrender.com/api
+        value: https://market-watch-api-badalsharma138.onrender.com
       - key: VITE_WS_URL
         value: wss://market-watch-api-badalsharma138.onrender.com/ws
