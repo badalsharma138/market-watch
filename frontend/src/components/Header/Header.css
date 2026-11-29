@@ -1,0 +1,158 @@
+.mw-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  height: var(--header-height);
+  padding: 0 14px 0 20px;
+  background: var(--color-header);
+  color: var(--color-on-header);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.mw-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  min-width: 0;
+}
+
+.mw-header__logo {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  color: var(--color-brand);
+}
+
+.mw-header__title {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-title);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mw-header__meta {
+  display: flex;
+  align-items: center;
+  flex: none;
+  color: var(--color-on-header-muted);
+  font-size: var(--text-xs);
+}
+
+.mw-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mw-status__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-offline);
+}
+
+.mw-status[data-status='live'] .mw-status__dot {
+  background: var(--color-live);
+}
+
+.mw-status[data-status='connecting'] .mw-status__dot {
+  background: var(--color-connecting);
+  animation: mw-pulse 1s ease-in-out infinite;
+}
+
+.mw-header__divider {
+  width: 1px;
+  height: 13px;
+  margin: 0 14px 0 13px;
+  background: rgb(255 255 255 / 45%);
+}
+
+.mw-clock {
+  display: flex;
+  gap: 6px;
+  color: #e6ecff;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mw-header__refresh {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-on-header);
+  transition: background-color 120ms ease;
+}
+
+.mw-header__refresh:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+.mw-header__refresh[data-busy='true'] svg {
+  animation: mw-spin 800ms linear infinite;
+}
+
+@keyframes mw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mw-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 640px) {
+  .mw-header {
+    padding: 0 8px 0 var(--gutter);
+  }
+
+  .mw-header__brand {
+    gap: 10px;
+  }
+
+  .mw-header__logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .mw-header__divider {
+    margin: 0 9px;
+  }
+
+  /* No room for the date on a phone: the time alone tells you it is live. */
+  .mw-clock__date {
+    display: none;
+  }
+
+  .mw-header__refresh {
+    margin-left: 4px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mw-header__divider,
+  .mw-clock {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mw-status__dot,
+  .mw-header__refresh svg {
+    animation: none !important;
+  }
+}
