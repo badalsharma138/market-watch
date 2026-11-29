@@ -1,0 +1,297 @@
+.mw-select {
+  position: relative;
+  width: 430px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* ------------------------------- the box ------------------------------- */
+
+.mw-select__control {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 4px 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-card);
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.mw-select__control:hover {
+  border-color: var(--color-border-strong);
+}
+
+.mw-select__control[data-open='true'] {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgb(91 101 255 / 14%);
+}
+
+.mw-select__chips {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* keep in sync with CHIP_GAP in useFittingChipCount.ts */
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Laid out like the real row but never shown or clickable. */
+.mw-select__ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mw-select__placeholder {
+  padding-left: 4px;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mw-select__toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.mw-select__toggle svg {
+  transition: transform 150ms ease;
+}
+
+.mw-select__control[data-open='true'] .mw-select__toggle svg {
+  transform: rotate(180deg);
+}
+
+/* -------------------------------- chips -------------------------------- */
+
+.mw-chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 28px;
+  padding: 0 4px 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-chip);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mw-chip--more {
+  padding: 0 10px;
+}
+
+.mw-chip__remove {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #5c5f76;
+}
+
+.mw-chip__remove:hover {
+  background: #dcdfeb;
+  color: var(--color-text-strong);
+}
+
+/* ------------------------------ the panel ------------------------------ */
+
+.mw-select__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30; /* above the table's sticky cells */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: min(300px, calc(100vw - 2 * var(--gutter)));
+  max-height: min(380px, calc(100dvh - 190px));
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-card);
+  box-shadow: var(--shadow-popover);
+  overflow: hidden;
+}
+
+.mw-select__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--color-grid);
+  color: var(--color-text-muted);
+}
+
+.mw-select__search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  /* 16px stops iOS Safari from zooming the page when the field is focused. */
+  font-size: max(16px, var(--text-md));
+}
+
+.mw-select__search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.mw-select__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--color-grid);
+  background: #fafbfe;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.mw-select__summary button {
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+.mw-select__summary button:disabled {
+  color: var(--color-icon-muted);
+  cursor: default;
+}
+
+.mw-select__list {
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scroll-thumb) transparent;
+}
+
+/* The last line of the list: loading, error, "no matches" or "load more". */
+.mw-select__note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 10px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.mw-select__note button {
+  padding: 4px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-card);
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+.mw-select__note button:hover {
+  background: var(--color-hover);
+}
+
+.mw-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mw-option[data-active='true'] {
+  background: var(--color-hover);
+}
+
+.mw-option__check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 5px;
+  color: #fff;
+}
+
+.mw-option[aria-selected='true'] .mw-option__check {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+}
+
+.mw-option__symbol {
+  flex: none;
+  min-width: 96px;
+  color: var(--color-text-strong);
+  font-weight: 600;
+}
+
+.mw-option__company {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .mw-select {
+    width: 100%;
+  }
+
+  .mw-select__control {
+    height: 44px;
+  }
+
+  .mw-select__panel {
+    max-height: min(420px, calc(100dvh - 150px));
+  }
+
+  .mw-option {
+    min-height: 44px; /* comfortable touch target */
+  }
+
+  .mw-option__symbol {
+    min-width: 88px;
+  }
+}
