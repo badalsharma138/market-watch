@@ -45,6 +45,13 @@ Run these from the repository root.
 
 Each app can also be run on its own from `backend/` or `frontend/` (`npm run start:dev`, `npm run dev`).
 
+## Deploy on Render
+
+The root `render.yaml` defines a free static frontend and a free Node.js API service.
+Create a Blueprint in Render from this repository and deploy both services. The API's
+free instance spins down after 15 minutes without traffic; its first request after
+that can take about a minute while it starts.
+
 ## How the requirements are met
 
 | Requirement | How | Where to look | How it is verified |
