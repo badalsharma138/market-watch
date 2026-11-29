@@ -1,0 +1,29 @@
+{
+  "name": "market-watch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time market watch: React + Vite frontend, NestJS WebSocket backend",
+  "scripts": {
+    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently --names api,web --prefix-colors blue,green --kill-others-on-fail \"npm --prefix backend run start:dev\" \"npm --prefix frontend run dev\"",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "concurrently --names api,web --prefix-colors blue,green --kill-others-on-fail \"npm --prefix backend run start:prod\" \"npm --prefix frontend run preview\"",
+    "test": "npm --prefix backend test && npm --prefix backend run test:e2e && npm --prefix frontend test",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "lint": "npm --prefix backend run lint && npm --prefix frontend run lint",
+    "loadtest": "npm --prefix backend run loadtest --",
+    "format": "prettier --write .",
+    "presetup": "node scripts/check-node.mjs",
+    "predev": "node scripts/check-node.mjs",
+    "prebuild": "node scripts/check-node.mjs",
+    "prestart": "node scripts/check-node.mjs",
+    "pretest": "node scripts/check-node.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "prettier": "^3.10.1"
+  }
+}
